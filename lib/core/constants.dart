@@ -1,47 +1,26 @@
 import 'package:flutter/material.dart';
 
 class AppConstants {
-  // 1. Theme Colors
+  // --- BRAND COLORS ---
   static const Color lipaMaroon = Color(0xFF800000);
-  static const Color lipaGold = Color(0xFFFFD700); // Optional: para sa accents
+  static const Color lipaGold = Color(0xFFFFD700);
 
-  // 2. Government Contact Numbers (Lipa City)
-  static const String pnpHotline = "0998-598-5711";
-  static const String bfpHotline = "(043) 756-1234";
-  static const String cdrrmoHotline = "0917-123-4567";
-}
+  // --- UI COLORS ---
+  // Ginagamit para sa background ng screens
+  static const Color backgroundColor = Color(0xFFF8F9FA);
 
-// 3. Reusable Button Widget (LipaButton)
-class LipaButton extends StatelessWidget {
-  final String text;
-  final VoidCallback onPressed;
-  final bool isSecondary;
+  // Ginagamit para sa "Broadcasting Your Location" card base sa image mo
+  static const Color locationCardBg = Color(0xFFFAF6F5);
 
-  const LipaButton({
-    super.key, 
-    required this.text, 
-    required this.onPressed, 
-    this.isSecondary = false
-  });
+  // Ginagamit para sa mga light grey backgrounds ng maliliit na cards
+  static const Color lightGreyCard = Color(0xFFF5F5F5);
 
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
-      height: 55,
-      child: ElevatedButton(
-        style: ElevatedButton.styleFrom(
-          backgroundColor: isSecondary ? Colors.white : AppConstants.lipaMaroon,
-          foregroundColor: isSecondary ? AppConstants.lipaMaroon : Colors.white,
-          side: const BorderSide(color: AppConstants.lipaMaroon, width: 2),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        ),
-        onPressed: onPressed,
-        child: Text(
-          text, 
-          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)
-        ),
-      ),
-    );
-  }
+  // --- TEXT COLORS ---
+  static const Color textPrimary = Color(0xFF212121);
+  static const Color textSecondary = Color(0xFF757575);
+
+  // --- SPACING & RADIUS ---
+  // Para madaling baguhin ang kurbada ng mga cards sa buong app
+  static const double defaultPadding = 20.0;
+  static const double cardBorderRadius = 25.0;
 }

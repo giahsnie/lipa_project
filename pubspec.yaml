@@ -35,14 +35,27 @@ dependencies:
 
 # Mag-scroll pababa sa dulo...
 
-flutter:                 # Dapat nasa pinakagilid ito (0 spaces)
-  uses-material-design: true  # Dapat may 2 spaces ito mula sa gilid
-  # assets:
-  #   - images/a_dot_burr.jpeg
+  # Dapat may 2 spaces ito mula sa gilid
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    - assets/images/places/
+    - assets/images/wel.png
+    - assets/images/user.png
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  flutter_launcher_icons: "^0.13.1" # Idagdag ito
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/images/lipa_logo.png" # Path ng logo mo
+  adaptive_icon_background: "#800000" # Optional: Maroon background para sa Android adaptive icons
+  adaptive_icon_foreground: "assets/images/lipa_logo.png"
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../core/constants.dart';
 import 'discover_section.dart';
+import 'highlights_section.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -8,59 +9,59 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text("Lipa City Connect"),
-        elevation: 0,
-        actions: [
-          IconButton(
-            onPressed: () {},
-            icon: const Icon(Icons.notifications_outlined),
-          ),
-        ],
-      ),
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // 1. Welcome Header (Maroon Banner)
+            // 1. WELCOME BANNER WITH PNG BACKGROUND
             Container(
               width: double.infinity,
-              padding: const EdgeInsets.all(25),
-              decoration: const BoxDecoration(
-                color: AppConstants.lipaMaroon,
-                borderRadius: BorderRadius.only(
-                  bottomLeft: Radius.circular(30),
-                  bottomRight: Radius.circular(30),
+              padding: const EdgeInsets.fromLTRB(25, 60, 25, 40),
+              decoration: BoxDecoration(
+                image: const DecorationImage(
+                  // Binago ang extension sa .png
+                  image: AssetImage('assets/images/wel.png'),
+                  fit: BoxFit.cover,
+                  colorFilter: ColorFilter.mode(
+                    Colors.black54,
+                    BlendMode.darken,
+                  ),
+                ),
+                borderRadius: const BorderRadius.only(
+                  bottomLeft: Radius.circular(35),
+                  bottomRight: Radius.circular(35),
                 ),
               ),
               child: const Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "Hello, Lipeño!",
+                    "Mabuhay, Lipeño!",
                     style: TextStyle(
                       color: Colors.white,
-                      fontSize: 24,
+                      fontSize: 28,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  SizedBox(height: 5),
+                  SizedBox(height: 8),
                   Text(
-                    "What can we help you with today?",
+                    "What can we help you today?",
                     style: TextStyle(color: Colors.white70, fontSize: 16),
                   ),
                 ],
               ),
             ),
 
-            const SizedBox(height: 25),
-
-            // 2. Discover Lipa Section (Horizontal Scroll)
-            const DiscoverSection(),
-
             const SizedBox(height: 30),
 
-            // 3. Government Services Section
+            const HighlightsSection(),
+
+            const SizedBox(height: 35),
+
+            const DiscoverSection(),
+
+            const SizedBox(height: 35),
+
             const Padding(
               padding: EdgeInsets.symmetric(horizontal: 20),
               child: Text(
@@ -72,31 +73,30 @@ class HomeScreen extends StatelessWidget {
                 ),
               ),
             ),
-            
-            const SizedBox(height: 15),
 
-            // Services Grid (4 icons per row)
+            const SizedBox(height: 20),
+
             GridView.count(
-              shrinkWrap: true, // Para gumana sa loob ng ScrollView
+              shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               crossAxisCount: 4,
               padding: const EdgeInsets.symmetric(horizontal: 10),
+              mainAxisSpacing: 20,
               children: [
-                _buildServiceIcon(Icons.business_center, "Permits"),
-                _buildServiceIcon(Icons.home_work, "Taxes"),
-                _buildServiceIcon(Icons.assignment_ind, "Registry"),
-                _buildServiceIcon(Icons.health_and_safety, "Health"),
+                _buildServiceIcon(Icons.business_center_outlined, "Permits"),
+                _buildServiceIcon(Icons.home_work_outlined, "Taxes"),
+                _buildServiceIcon(Icons.assignment_ind_outlined, "Registry"),
+                _buildServiceIcon(Icons.health_and_safety_outlined, "Health"),
               ],
             ),
-            
-            const SizedBox(height: 20),
+
+            const SizedBox(height: 40),
           ],
         ),
       ),
     );
   }
 
-  // Helper Widget para sa Icons
   Widget _buildServiceIcon(IconData icon, String label) {
     return Column(
       children: [
@@ -108,7 +108,8 @@ class HomeScreen extends StatelessWidget {
         const SizedBox(height: 8),
         Text(
           label,
-          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
+          textAlign: TextAlign.center,
+          style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
         ),
       ],
     );

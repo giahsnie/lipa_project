@@ -2,53 +2,64 @@ import 'package:flutter/material.dart';
 import '../../core/constants.dart';
 
 class ProfileSection extends StatelessWidget {
-  final String name;
-  final String email;
-
-  const ProfileSection({
-    super.key,
-    required this.name,
-    required this.email,
-  });
+  const ProfileSection({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(vertical: 30),
-      decoration: BoxDecoration(
-        color: AppConstants.lipaMaroon,
-        borderRadius: const BorderRadius.only(
-          bottomLeft: Radius.circular(30),
-          bottomRight: Radius.circular(30),
+    return Column(
+      children: [
+        const SizedBox(height: 20),
+        // Profile Picture with Verified Badge
+        Stack(
+          alignment: Alignment.bottomRight,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(4), // White border effect
+              decoration: const BoxDecoration(
+                color: Colors.white,
+                shape: BoxShape.circle,
+                boxShadow: [
+                  BoxShadow(color: Colors.black12, blurRadius: 10),
+                ],
+              ),
+              child: const CircleAvatar(
+                radius: 55,
+                backgroundColor: Colors.grey, // Fallback color
+                // Dito natin ilalagay ang iyong in-upload na image
+                backgroundImage: AssetImage('assets/images/user.png'),
+              ),
+            ),
+            // Verified Badge (Maroon circle with check)
+            Container(
+              padding: const EdgeInsets.all(4),
+              decoration: const BoxDecoration(
+                color: AppConstants.lipaMaroon,
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(Icons.check, color: Colors.white, size: 15),
+            ),
+          ],
         ),
-      ),
-      child: Column(
-        children: [
-          const CircleAvatar(
-            radius: 50,
-            backgroundColor: Colors.white,
-            child: Icon(Icons.person, size: 60, color: AppConstants.lipaMaroon),
+        const SizedBox(height: 15),
+        // Name and ID
+        const Text(
+          "Juan Dela Cruz",
+          style: TextStyle(
+            fontSize: 24,
+            fontWeight: FontWeight.bold,
+            color: AppConstants.lipaMaroon,
           ),
-          const SizedBox(height: 15),
-          Text(
-            name,
-            style: const TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-            ),
+        ),
+        const SizedBox(height: 4),
+        const Text(
+          "Verified Resident • ID: 1947-LIPA",
+          style: TextStyle(
+            color: Colors.grey,
+            fontSize: 13,
+            fontWeight: FontWeight.w500,
           ),
-          const SizedBox(height: 5),
-          Text(
-            email,
-            style: TextStyle(
-              fontSize: 14,
-              color: Colors.white.withOpacity(0.8),
-            ),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
