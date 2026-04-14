@@ -82,7 +82,7 @@ class HighlightsSection extends StatelessWidget {
                 ),
               ),
 
-              const SizedBox(width: 15),
+              const SizedBox(width: 14),
 
               // 2. DALAWANG MALIIT NA CARDS SA KANAN
               Expanded(

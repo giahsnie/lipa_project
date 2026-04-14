@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:LIPA/core/theme.dart';
 
 class LipaTheme {
   static const Color lipaMaroon = Color(0xFF800000);
